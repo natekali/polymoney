@@ -1,0 +1,85 @@
+# Polymoney Bot - Pre-resolved dependencies
+# Use: pip install -r requirements.txt && pip install -e . --no-deps
+
+# Core Polymarket client (latest version)
+py-clob-client>=0.34.0
+
+# Order utils (latest, no longer needs pysha3)
+py-order-utils>=0.3.2
+
+# Web3 and Ethereum stack (let py-clob-client resolve these)
+# These may be overridden by py-clob-client dependencies
+
+# Async and HTTP
+aiohttp==3.9.5
+aiohappyeyeballs==2.3.5
+aiosignal==1.3.1
+frozenlist==1.4.1
+multidict==6.0.5
+yarl==1.9.4
+
+# OpenAI / LLM
+openai>=1.55.3  # 1.55.3+ fixed httpx 0.27+ compatibility
+# httpx, httpcore, h11, anyio - let pip resolve these
+
+# Data validation
+pydantic==2.8.2
+pydantic-core==2.20.1
+pydantic-settings==2.4.0
+annotated-types==0.7.0
+typing-extensions==4.12.2
+
+# ML / Embeddings
+sentence-transformers==2.7.0
+transformers==4.44.0
+tokenizers==0.19.1
+huggingface-hub==0.24.5
+safetensors==0.4.4
+numpy==1.26.4
+scipy==1.14.0
+scikit-learn==1.5.1
+Pillow==10.4.0
+
+# Redis
+redis==5.0.8
+PyJWT==2.9.0
+
+# Logging / Utils
+structlog==24.4.0
+tenacity==8.5.0
+tqdm==4.66.5
+python-dotenv==1.0.1
+
+# Other dependencies
+attrs==24.2.0
+certifi==2024.7.4
+distro==1.9.0
+filelock==3.15.4
+fsspec==2024.6.1
+idna==3.7
+jiter==0.5.0
+jsonschema==4.23.0
+jsonschema-specifications==2023.12.1
+lru-dict==1.2.0
+packaging==24.1
+parsimonious==0.10.0
+propcache==0.2.0
+protobuf==5.27.3
+pyunormalize==16.0.0
+pyyaml==6.0.2
+referencing==0.35.1
+regex==2024.7.24
+requests==2.32.3
+rpds-py==0.20.0
+sniffio==1.3.1
+toolz==0.12.1
+urllib3==2.2.2
+websockets==12.0
+
+# Unix only (uvloop for better async performance)
+uvloop==0.19.0; sys_platform != "win32"
+
+# Dev dependencies
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0

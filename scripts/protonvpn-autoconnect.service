@@ -1,0 +1,34 @@
+[Unit]
+Description=ProtonVPN Auto-Connect for Polymoney Bot
+Documentation=https://github.com/Rafficer/linux-cli-community
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+ExecStartPre=/bin/sleep 5
+ExecStart=/home/nate/.local/bin/protonvpn connect -f
+ExecStop=/home/nate/.local/bin/protonvpn disconnect
+ExecReload=/home/nate/.local/bin/protonvpn reconnect
+
+# Environment variables required for protonvpn-cli
+Environment=PVPN_WAIT=300
+Environment=PVPN_DEBUG=0
+Environment=SUDO_USER=nate
+Environment=HOME=/home/nate
+Environment=USER=nate
+
+# Restart on failure
+Restart=on-failure
+RestartSec=30
+StartLimitBurst=5
+StartLimitInterval=300
+
+# Keep running after exec
+RemainAfterExit=yes
+
+# Run as root (required for OpenVPN)
+User=root
+
+[Install]
+WantedBy=multi-user.target

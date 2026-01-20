@@ -1,0 +1,124 @@
+# ===========================
+# Environment and Secrets
+# ===========================
+.env
+*.env
+!.env.example
+.env.local
+.env.*.local
+
+# ===========================
+# Python
+# ===========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ===========================
+# Virtual Environments
+# ===========================
+venv/
+ENV/
+env/
+.venv/
+.conda/
+
+# ===========================
+# IDE / Editor
+# ===========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.spyderproject
+.spyproject
+
+# ===========================
+# Testing / Coverage
+# ===========================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# ===========================
+# Linting / Type Checking
+# ===========================
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ===========================
+# Logs
+# ===========================
+*.log
+logs/
+*.log.*
+
+# ===========================
+# OS Generated
+# ===========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ===========================
+# Project Specific
+# ===========================
+*.db
+*.sqlite
+*.sqlite3
+trade_history.json
+portfolio_state.json
+bot_state.json
+
+# Local tool configs (not needed in repo)
+_bmad/
+
+# VPN configs (contains auth)
+vpn-configs/
+
+# Deploy secrets
+deploy/*.pem
+deploy/*.key
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Local data/cache
+data/
+cache/
+*.cache

@@ -1,0 +1,17 @@
+[Unit]
+Description=ProtonVPN WireGuard Connection for Polymoney Bot
+Documentation=https://protonvpn.com/support/wireguard-linux
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+# Find and use the first protonvpn config - handle already existing interface
+ExecStart=/bin/bash -c 'CONFIG=$(ls /etc/wireguard/protonvpn*.conf 2>/dev/null | head -1 | xargs basename | sed "s/.conf$//"); if [ -z "$CONFIG" ]; then echo "No protonvpn config found" && exit 1; fi; if ip link show "$CONFIG" &>/dev/null; then echo "Interface $CONFIG already up"; exit 0; fi; /usr/bin/wg-quick up "$CONFIG"'
+ExecStop=/bin/bash -c 'CONFIG=$(ls /etc/wireguard/protonvpn*.conf 2>/dev/null | head -1 | xargs basename | sed "s/.conf$//"); if [ -n "$CONFIG" ]; then /usr/bin/wg-quick down "$CONFIG" 2>/dev/null || true; fi'
+ExecReload=/bin/bash -c 'CONFIG=$(ls /etc/wireguard/protonvpn*.conf 2>/dev/null | head -1 | xargs basename | sed "s/.conf$//"); if [ -n "$CONFIG" ]; then /usr/bin/wg-quick down "$CONFIG" 2>/dev/null || true; sleep 2; /usr/bin/wg-quick up "$CONFIG"; fi'
+
+[Install]
+WantedBy=multi-user.target

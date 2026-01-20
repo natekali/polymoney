@@ -1,0 +1,27 @@
+[Unit]
+Description=Polymoney Trading Bot
+After=network-online.target protonvpn-wireguard.service
+Wants=network-online.target
+Requires=protonvpn-wireguard.service
+
+[Service]
+Type=simple
+User=nate
+WorkingDirectory=/home/nate/apps/polymoney
+
+# Ensure VPN is connected before starting
+ExecStartPre=/home/nate/apps/polymoney/scripts/vpn-precheck.sh
+
+Environment="PATH=/home/nate/apps/polymoney/venv/bin:/usr/bin"
+ExecStart=/home/nate/apps/polymoney/venv/bin/python -m bot.main --live --yes
+
+# Restart policy
+Restart=always
+RestartSec=30
+
+# Logging
+StandardOutput=append:/var/log/polymoney/bot.log
+StandardError=append:/var/log/polymoney/error.log
+
+[Install]
+WantedBy=multi-user.target

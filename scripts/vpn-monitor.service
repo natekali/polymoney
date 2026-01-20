@@ -1,0 +1,14 @@
+[Unit]
+Description=VPN Health Monitor for Polymoney Bot
+After=protonvpn-wireguard.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/nate/apps/polymoney/scripts/vpn-precheck.sh
+
+# Run as root for wg-quick commands
+User=root
+
+# Logging
+StandardOutput=append:/var/log/polymoney/vpn-monitor.log
+StandardError=append:/var/log/polymoney/vpn-monitor.log
