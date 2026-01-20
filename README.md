@@ -1,4 +1,5 @@
 # Polymoney
+<img width="1408" height="683" alt="Gemini_Generated_Image_xvyezwxvyezwxvye" src="https://github.com/user-attachments/assets/e937a007-5ee3-4f5c-abfa-84d4b668401b" />
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
